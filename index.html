@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apostila CPC 16 (R1) - Estoques</title>
+<style>
+  *{
+    box-sizing:border-box;
+  }
+
+  body{
+    margin:0;
+    background:#e5e7eb;
+    font-family:Arial, Helvetica, sans-serif;
+    color:#0f172a;
+  }
+
+  .toolbar{
+    position:sticky;
+    top:0;
+    z-index:10;
+    background:#071a3d;
+    color:#fff;
+    padding:14px;
+    text-align:center;
+    box-shadow:0 4px 12px rgba(0,0,0,.25);
+  }
+
+  .toolbar button{
+    background:#facc15;
+    color:#071a3d;
+    border:none;
+    border-radius:10px;
+    padding:12px 18px;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+  }
+
+  .page{
+    width:210mm;
+    min-height:297mm;
+    margin:12mm auto;
+    padding:14mm 13mm 20mm;
+    background:#ffffff;
+    border:2px solid #071a3d;
+    position:relative;
+    page-break-after:always;
+    overflow:hidden;
+  }
+
+  .header{
+    background:#071a3d;
+    color:white;
+    padding:10px 12px;
+    border-radius:10px;
+    text-align:center;
+    margin-bottom:12px;
+  }
+
+  .header h1{
+    margin:0;
+    font-size:24px;
+    line-height:1.25;
+    text-transform:uppercase;
+  }
+
+  .header p{
+    margin:6px 0 0;
+    font-size:15px;
+    color:#dbeafe;
+  }
+
+  h2{
+    color:#071a3d;
+    font-size:23px;
+    margin:14px 0 8px;
+    border-left:8px solid #facc15;
+    padding-left:10px;
+    page-break-after:avoid;
+    break-after:avoid;
+  }
+
+  h3{
+    color:#0f3b82;
+    font-size:19px;
+    margin:11px 0 6px;
+    page-break-after:avoid;
+    break-after:avoid;
+  }
+
+  p, li{
+    font-size:15.5px;
+    line-height:1.42;
+  }
+
+  p{
+    margin:5px 0;
+  }
+
+  ul{
+    margin:6px 0 8px 22px;
+    padding:0;
+  }
+
+  li{
+    margin:3px 0;
+  }
+
+  .box{
+    border:2px solid #071a3d;
+    border-radius:12px;
+    padding:10px 12px;
+    margin:9px 0;
+    background:#f8fafc;
+    page-break-inside:avoid;
+    break-inside:avoid;
+  }
+
+  .gold{
+    background:#fef3c7;
+    border-color:#ca8a04;
+  }
+
+  .blue{
+    background:#dbeafe;
+    border-color:#1d4ed8;
+  }
+
+  .red{
+    background:#fee2e2;
+    border-color:#b91c1c;
+  }
+
+  .green{
+    background:#dcfce7;
+    border-color:#15803d;
+  }
+
+  .formula{
+    background:#071a3d;
+    color:#fff;
+    border-radius:12px;
+    padding:10px;
+    margin:8px 0;
+    text-align:center;
+    font-size:18px;
+    font-weight:bold;
+    line-height:1.35;
+    page-break-inside:avoid;
+    break-inside:avoid;
+  }
+
+  .grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    page-break-inside:avoid;
+    break-inside:avoid;
+  }
+
+  .item{
+    border:1.8px solid #0f3b82;
+    border-radius:10px;
+    padding:9px;
+    background:#f8fafc;
+    page-break-inside:avoid;
+    break-inside:avoid;
+  }
+
+  .footer{
+    position:absolute;
+    bottom:8mm;
+    left:13mm;
+    right:13mm;
+    border-top:2px solid #071a3d;
+    padding-top:5px;
+    text-align:center;
+    font-size:13px;
+    font-weight:bold;
+    color:#071a3d;
+  }
+
+  .page-number{
+    position:absolute;
+    bottom:8mm;
+    right:13mm;
+    font-size:12px;
+    color:#071a3d;
+    font-weight:bold;
+  }
+
+  .no-break{
+    page-break-inside:avoid;
+    break-inside:avoid;
+  }
+
+  strong{
+    color:#071a3d;
+  }
+
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin:8px 0;
+    page-break-inside:avoid;
+    break-inside:avoid;
+  }
+
+  th,td{
+    border:1px solid #071a3d;
+    padding:7px;
+    font-size:14.5px;
+    vertical-align:top;
+  }
+
+  th{
+    background:#071a3d;
+    color:#fff;
+  }
+
+  @media print{
+    body{
+      background:white;
+    }
+
+    .toolbar{
+      display:none;
+    }
+
+    .page{
+      width:210mm;
+      min-height:297mm;
+      margin:0;
+      border:none;
+      page-break-after:always;
+      box-shadow:none;
+    }
+
+    @page{
+      size:A4;
+      margin:0;
+    }
+
+    h2,h3,.box,.formula,.grid,.item,table{
+      page-break-inside:avoid;
+      break-inside:avoid;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button onclick="window.print()">🖨️ Imprimir / Salvar em PDF</button>
+</div>
+
+<section class="page">
+  <div class="header">
+    <h1>📘 CPC 16 (R1) – Estoques</h1>
+    <p>Apostila em formato A4 – mapa mental completo</p>
+  </div>
+
+  <div class="box gold">
+    <h2>🎯 Objetivo do CPC 16</h2>
+    <p>O CPC 16 estabelece o tratamento contábil dos estoques. A questão central é determinar o valor do custo a ser reconhecido como ativo e mantido nos registros até que as respectivas receitas sejam reconhecidas.</p>
+    <p>Também orienta o reconhecimento posterior como despesa, a redução ao valor realizável líquido e os critérios usados para atribuir custos aos estoques.</p>
+  </div>
+
+  <div class="grid">
+    <div class="item">
+      <h3>📌 O CPC 16 orienta</h3>
+      <ul>
+        <li>Determinação do custo;</li>
+        <li>Reconhecimento como ativo;</li>
+        <li>Baixa para resultado;</li>
+        <li>Ajuste ao valor realizável líquido;</li>
+        <li>Critérios de valoração.</li>
+      </ul>
+    </div>
+    <div class="item">
+      <h3>⭐ Regra de ouro</h3>
+      <p>Os estoques devem ser mensurados pelo menor valor entre o custo e o valor realizável líquido.</p>
+      <div class="formula">ESTOQUE = MENOR ENTRE<br>CUSTO OU VRL</div>
+    </div>
+  </div>
+
+  <div class="box blue">
+    <h2>📦 O que são Estoques?</h2>
+    <p>Estoques são ativos mantidos para venda no curso normal dos negócios, em processo de produção para venda ou na forma de materiais e suprimentos a serem consumidos na produção ou na prestação de serviços.</p>
+  </div>
+
+  <div class="grid">
+    <div class="item">
+      <h3>🛒 Mantidos para venda</h3>
+      <ul>
+        <li>Mercadorias para revenda;</li>
+        <li>Veículos para revenda;</li>
+        <li>Imóveis para revenda;</li>
+        <li>Produtos acabados;</li>
+        <li>Equipamentos destinados à venda.</li>
+      </ul>
+    </div>
+    <div class="item">
+      <h3>🏭 Em produção</h3>
+      <ul>
+        <li>Produtos em elaboração;</li>
+        <li>Produtos semiacabados;</li>
+        <li>Produção em andamento;</li>
+        <li>Materiais em transformação.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer">Curso de Contabilidade Professor Moreira</div>
+  <div class="page-number">Página 1</div>
+</section>
+
+<section class="page">
+  <div class="header">
+    <h1>📦 Conceito, Alcance e Exclusões</h1>
+    <p>CPC 16 (R1) – Estoques</p>
+  </div>
+
+  <div class="grid">
+    <div class="item">
+      <h3>🧱 Materiais e suprimentos</h3>
+      <ul>
+        <li>Matéria-prima;</li>
+        <li>Embalagens;</li>
+        <li>Componentes;</li>
+        <li>Materiais auxiliares;</li>
+        <li>Material de consumo produtivo.</li>
+      </ul>
+    </div>
+    <div class="item">
+      <h3>👨‍🔧 Prestadores de serviços</h3>
+      <p>Também podem possuir estoques, quando houver custos de serviços em andamento ainda não reconhecidos como receita.</p>
+      <ul>
+        <li>Mão de obra direta;</li>
+        <li>Supervisão do serviço;</li>
+        <li>Materiais utilizados;</li>
+        <li>Custos indiretos atribuíveis.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="box red">
+    <h2>🚫 Fora do alcance do CPC 16</h2>
+    <ul>
+      <li>Instrumentos financeiros;</li>
+      <li>Ativos biológicos relacionados à atividade agrícola;</li>
+      <li>Produto agrícola no ponto da colheita;</li>
+      <li>Alguns estoques de produtores agrícolas, florestais, minerais e comerciantes de commodities, quando mensurados por critérios específicos.</li>
+    </ul>
+  </div>
+
+  <div class="box blue">
+    <h2>🌱 Produto agrícola colhido</h2>
+    <p>O produto agrícola colhido proveniente de ativo biológico é mensurado no reconhecimento inicial pelo valor justo deduzido dos gastos estimados no ponto de venda no momento da colheita.</p>
+    <p>Esse valor passa a ser o custo inicial do estoque para aplicação do CPC 16.</p>
+  </div>
+
+  <div class="box gold">
+    <h2>🧠 Atenção de prova</h2>
+    <p>O CPC 16 trata de estoques em sentido amplo: mercadorias, produtos acabados, produtos em elaboração, matéria-prima, materiais, componentes, embalagens e, em certas situações, custos de serviços em andamento.</p>
+  </div>
+
+  <div class="footer">Curso de Contabilidade Professor Moreira</div>
+  <div class="page-number">Página 2</div>
+</section>
+
+<section class="page">
+  <div class="header">
+    <h1>💰 Mensuração dos Estoques</h1>
+    <p>Custo x Valor Realizável Líquido</p>
+  </div>
+
+  <div class="box gold">
+    <h2>⭐ Regra central</h2>
+    <div class="formula">ESTOQUES = MENOR ENTRE<br>CUSTO E VALOR REALIZÁVEL LÍQUIDO</div>
+    <p>Na prova, a entidade não deve manter estoques registrados por valor superior ao que espera recuperar com a venda ou uso.</p>
+  </div>
+
+  <div class="box blue">
+    <h2>💰 Valor Realizável Líquido – VRL</h2>
+    <p>É o preço de venda estimado no curso normal dos negócios, deduzido dos custos estimados para conclusão e dos gastos estimados necessários para realizar a venda.</p>
+    <div class="formula">VRL = PREÇO DE VENDA ESTIMADO<br>− CUSTOS PARA CONCLUSÃO<br>− GASTOS PARA VENDA</div>
+  </div>
+
+  <div class="box green">
+    <h2>🧮 Exemplo</h2>
+    <p>Preço de venda estimado: R$ 100</p>
+    <p>Custos para concluir: R$ 10</p>
+    <p>Gastos para vender: R$ 5</p>
+    <div class="formula">VRL = 100 − 10 − 5 = R$ 85</div>
+  </div>
+
+  <div class="box red">
+    <h2>⚠ Quando reduzir ao VRL?</h2>
+    <ul>
+      <li>Estoque danificado;</li>
+      <li>Estoque obsoleto;</li>
+      <li>Queda no preço de venda;</li>
+      <li>Aumento dos custos de acabamento;</li>
+      <li>Aumento dos gastos necessários para realizar a venda.</li>
+    </ul>
+  </div>
+
+  <div class="footer">Curso de Contabilidade Professor Moreira</div>
+  <div class="page-number">Página 3</div>
+</section>
+
+<section class="page">
+  <div class="header">
+    <h1>🧾 Custo dos Estoques</h1>
+    <p>Aquisição + Transformação + Outros custos necessários</p>
+  </div>
+
+  <div class="box gold">
+    <h2>📌 Composição do custo</h2>
+    <p>O custo dos estoques deve incluir todos os custos de aquisição, custos de transformação e outros custos incorridos para trazer os estoques à sua condição e localização atuais.</p>
+    <div class="formula">CUSTO DO ESTOQUE =<br>AQUISIÇÃO + TRANSFORMAÇÃO + OUTROS CUSTOS NECESSÁRIOS</div>
+  </div>
+
+  <div class="box blue">
+    <h2>📥 Custos de aquisição</h2>
+    <ul>
+      <li>Preço de compra;</li>
+      <li>Imposto de importação;</li>
+      <li>Tributos não recuperáveis;</li>
+      <li>Transporte;</li>
+      <li>Seguro;</li>
+      <li>Manuseio;</li>
+      <li>Frete sobre compras;</li>
+      <li>Desembaraço aduaneiro;</li>
+      <li>Outros gastos diretamente atribuíveis.</li>
+    </ul>
+  </div>
+
+  <div class="box red">
+    <h2>🚫 Não entram no custo</h2>
+    <ul>
+      <li>ICMS recuperável;</li>
+      <li>IPI recuperável;</li>
+      <li>PIS recuperável;</li>
+      <li>COFINS recuperável;</li>
+      <li>Descontos comerciais;</li>
+      <li>Abatimentos;</li>
+      <li>Descontos incondicionais;</li>
+      <li>Juros de compra a prazo.</li>
+    </ul>
+  </div>
+
+  <div class="footer">Curso de Contabilidade Professor Moreira</div>
+  <div class="page-number">Página 4</div>
+</section>
+
+<section class="page">
+  <div class="header">
+    <h1>🏷 Descontos, Fretes e Tributos</h1>
+    <p>Pegadinhas clássicas de prova</p>
+  </div>
+
+  <div class="grid">
+    <div class="item">
+      <h3>🏷 Desconto comercial</h3>
+      <p>Reduz o custo do estoque.</p>
+      <div class="formula">Estoque = Preço de Compra − Desconto Comercial</div>
+      <p>Exemplo: R$ 10.000 − R$ 500 = R$ 9.500.</p>
+    </div>
+    <div class="item">
+      <h3>💳 Desconto financeiro</h3>
+      <p>Não reduz o estoque. Normalmente é reconhecido como receita financeira.</p>
+      <p>O estoque permanece pelo custo de aquisição originalmente reconhecido.</p>
+    </div>
+  </div>
+
+  <div class="box green">
+    <h2>📌 Exemplo clássico</h2>
+    <p>Compra: R$ 30.000</p>
+    <p>Frete sobre compras: R$ 300</p>
+    <p>Desconto financeiro posterior: 2%</p>
+    <div class="formula">ESTOQUE = 30.000 + 300 = R$ 30.300</div>
+  </div>
+
+  <div class="grid">
+    <div class="item">
+      <h3>🚚 Frete sobre compras</h3>
+      <p>É custo de aquisição.</p>
+      <p>Vai para o estoque.</p>
+      <div class="formula">D – Estoques<br>C – Caixa / Fornecedores</div>
+    </div>
+    <div class="item">
+      <h3>🚚 Frete sobre vendas</h3>
+      <p>É despesa comercial.</p>
+      <p>Não entra no estoque.</p>
+      <div class="formula">D – Despesa com Frete<br>C – Caixa / Fornecedores</div>
+    </div>
+  </div>
+
+  <div class="footer">Curso de Contabilidade Professor Moreira</div>
+  <div class="page-number">Página 5</div>
+</section>
+
+<section class="page">
+  <div class="header">
+    <h1>⏳ Compra a Prazo e Tributos</h1>
+    <p>Juros embutidos e tributos recuperáveis</p>
+  </div>
+
+  <div class="box blue">
+    <h2>⏳ Compra a prazo com juros embutidos</h2>
+    <p>Quando a compra a prazo contém elemento de financiamento, a diferença entre o preço à vista e o valor a prazo não integra o custo do estoque. Essa diferença deve ser reconhecida como despesa de juros ao longo do período do financiamento.</p>
+    <div class="formula">ESTOQUE = PREÇO À VISTA<br>JUROS = DESPESA FINANCEIRA</div>
+  </div>
+
+  <div class="box green">
+    <h2>🧮 Exemplo</h2>
+    <p>Preço à vista: R$ 200.000</p>
+    <p>Preço a prazo: R$ 210.000</p>
+    <p>Diferença: R$ 10.000</p>
+    <div class="formula">Estoque = R$ 200.000<br>Juros = R$ 10.000</div>
+  </div>
+
+  <div class="grid">
+    <div class="item">
+      <h3>🧾 Tributos recuperáveis</h3>
+      <p>Não entram no custo.</p>
+      <ul>
+        <li>ICMS a recuperar;</li>
+        <li>IPI a recuperar;</li>
+        <li>PIS a recuperar;</li>
+        <li>COFINS a recuperar.</li>
+      </ul>
+      <p>São registrados como direitos no ativo.</p>
+    </div>
+    <div class="item">
+      <h3>🧾 Tributos não recuperáveis</h3>
+      <p>Entram no custo do estoque.</p>
+      <ul>
+        <li>Imposto de importação;</li>
+        <li>IPI não recuperável;</li>
+        <li>ICMS não recuperável;</li>
+        <li>Tributos suportados definitivamente.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer">Curso de Contabilidade Professor Moreira</div>
+  <div class="page-number">Página 6</div>
+</section>
+
+<section class="page">
+  <div class="header">
+    <h1>🏭 Custos de Transformação</h1>
+    <p>Custos diretos e indiretos de produção</p>
+  </div>
+
+  <div class="box gold">
+    <h2>🏭 Conceito</h2>
+    <p>Custos de transformação são os custos necessários para transformar matérias-primas e materiais em produtos acabados.</p>
+  </div>
+
+  <div class="grid">
+    <div class="item">
+      <h3>✔ Entram no custo</h3>
+      <ul>
+        <li>Mão de obra direta;</li>
+        <li>Custos indiretos de produção;</li>
+        <li>Depreciação fabril;</li>
+        <li>Manutenção da fábrica;</li>
+        <li>Supervisão da fábrica;</li>
+        <li>Administração da fábrica;</li>
+        <li>Materiais indiretos.</li>
+      </ul>
+    </div>
+    <div class="item">
+      <h3>🏢 Custos fixos indiretos</h3>
+      <ul>
+        <li>Depreciação da fábrica;</li>
+        <li>Manutenção fabril;</li>
+        <li>Administração da fábrica;</li>
+        <li>Instalações fabris;</li>
+        <li>Máquinas e equipamentos fabris.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="box blue">
+    <h2>⚙ Custos variáveis indiretos</h2>
+    <ul>
+      <li>Energia elétrica da produção;</li>
+      <li>Materiais indiretos;</li>
+      <li>Mão de obra indireta variável;</li>
+      <li>Insumos variáveis.</li>
+    </ul>
+  </div>
+
+  <div class="box red">
+    <h2>📉 Ociosidade</h2>
+    <p>O custo fixo alocado a cada unidade não pode ser aumentado por baixo volume de produção ou ociosidade.</p>
+    <p>Custos fixos não alocados por ociosidade devem ser reconhecidos diretamente como despesa do período.</p>
+  </div>
+
+  <div class="footer">Curso de Contabilidade Professor Moreira</div>
+  <div class="page-number">Página 7</div>
+</section>
+
+<section class="page">
+  <div class="header">
+    <h1>🚨 Gastos que Não Integram Estoques</h1>
+    <p>Despesas do período</p>
+  </div>
+
+  <div class="box red">
+    <h2>🚨 Desperdício anormal</h2>
+    <p>Não entra no custo dos estoques. Deve ser reconhecido como despesa do período.</p>
+    <ul>
+      <li>Perda anormal de matéria-prima;</li>
+      <li>Desperdício anormal de mão de obra;</li>
+      <li>Perda anormal de insumos;</li>
+      <li>Produção defeituosa anormal.</li>
+    </ul>
+  </div>
+
+  <div class="box blue">
+    <h2>🏬 Armazenamento</h2>
+    <p>Gastos com armazenamento normalmente não entram no estoque.</p>
+    <p><strong>Exceção:</strong> entram quando forem necessários ao processo produtivo entre uma fase e outra da produção.</p>
+  </div>
+
+  <div class="grid">
+    <div class="item">
+      <h3>📚 Despesas administrativas</h3>
+      <p>Não entram no estoque quando não contribuem para colocar o estoque no local e condição atuais.</p>
+      <p>Exemplo: salários da administração geral.</p>
+    </div>
+    <div class="item">
+      <h3>📢 Despesas comerciais</h3>
+      <ul>
+        <li>Comissões de vendedores;</li>
+        <li>Propaganda;</li>
+        <li>Frete sobre vendas;</li>
+        <li>Entrega ao cliente;</li>
+        <li>Despesas de comercialização.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="box gold">
+    <h2>🧠 Regra prática</h2>
+    <p>Só entra no estoque o gasto necessário para colocar o estoque no local e condição atuais. O que ocorrer depois, para vender ou administrar, geralmente é despesa.</p>
+  </div>
+
+  <div class="footer">Curso de Contabilidade Professor Moreira</div>
+  <div class="page-number">Página 8</div>
+</section>
+
+<section class="page">
+  <div class="header">
+    <h1>📊 Critérios de Valoração</h1>
+    <p>PEPS, média, identificação específica e outros métodos</p>
+  </div>
+
+  <div class="box blue">
+    <h2>📊 Métodos aceitos</h2>
+    <ul>
+      <li>PEPS;</li>
+      <li>Custo médio ponderado;</li>
+      <li>Identificação específica;</li>
+      <li>Método de varejo;</li>
+      <li>Custo-padrão, quando aproximar o custo real.</li>
+    </ul>
+  </div>
+
+  <div class="grid">
+    <div class="item">
+      <h3>🥇 PEPS</h3>
+      <div class="formula">Primeiro que Entra<br>Primeiro que Sai</div>
+      <p>Os itens mais antigos são baixados primeiro. O estoque final fica composto pelos itens mais recentes.</p>
+    </div>
+    <div class="item">
+      <h3>📈 PEPS em inflação</h3>
+      <ul>
+        <li>CMV tende a ficar menor;</li>
+        <li>Lucro tende a ficar maior;</li>
+        <li>Estoque final tende a ficar maior;</li>
+        <li>Estoque final fica mais próximo dos preços recentes.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="box green">
+    <h2>⚖ Média ponderada</h2>
+    <p>O custo médio considera o custo dos itens existentes no início do período e o custo dos itens comprados ou produzidos durante o período.</p>
+    <div class="formula">CUSTO MÉDIO = CUSTO TOTAL ÷ QUANTIDADE TOTAL</div>
+    <p>Pode ser calculado em base periódica ou à medida que cada lote seja recebido.</p>
+  </div>
+
+  <div class="footer">Curso de Contabilidade Professor Moreira</div>
+  <div class="page-number">Página 9</div>
+</section>
+
+<section class="page">
+  <div class="header">
+    <h1>🎯 Outros Critérios de Valoração</h1>
+    <p>Identificação específica, UEPS, varejo e custo-padrão</p>
+  </div>
+
+  <div class="grid">
+    <div class="item">
+      <h3>🎯 Identificação específica</h3>
+      <p>Usada para itens individualizados ou projetos específicos.</p>
+      <ul>
+        <li>Veículos;</li>
+        <li>Imóveis;</li>
+        <li>Joias;</li>
+        <li>Obras de arte;</li>
+        <li>Projetos específicos.</li>
+      </ul>
+    </div>
+    <div class="item">
+      <h3>🚫 UEPS</h3>
+      <div class="formula">Último que Entra<br>Primeiro que Sai</div>
+      <p>O UEPS não é permitido pelo CPC 16.</p>
+    </div>
+  </div>
+
+  <div class="box blue">
+    <h2>🏪 Método de varejo</h2>
+    <p>Usado no setor de varejo quando há muitos itens, alta rotação, margens semelhantes e dificuldade de usar outro método.</p>
+    <div class="formula">CUSTO DO ESTOQUE = PREÇO DE VENDA − MARGEM BRUTA APROPRIADA</div>
+  </div>
+
+  <div class="box green">
+    <h2>🏭 Custo-padrão</h2>
+    <p>Pode ser utilizado por conveniência se aproximar o custo real.</p>
+    <ul>
+      <li>Usa níveis normais de materiais;</li>
+      <li>Usa níveis normais de mão de obra;</li>
+      <li>Considera eficiência normal;</li>
+      <li>Deve ser revisado regularmente;</li>
+      <li>Variações relevantes devem ser ajustadas.</li>
+    </ul>
+  </div>
+
+  <div class="footer">Curso de Contabilidade Professor Moreira</div>
+  <div class="page-number">Página 10</div>
+</section>
+
+<section class="page">
+  <div class="header">
+    <h1>📉 Redução ao VRL e Reversão</h1>
+    <p>Perda estimada, conta redutora e resultado</p>
+  </div>
+
+  <div class="box red">
+    <h2>📉 Ajuste ao valor realizável líquido</h2>
+    <p>Quando o VRL for menor que o custo, a entidade deve reconhecer uma perda.</p>
+    <div class="formula">D – Perda com Estoques<br>C – Perda Estimada para Ajuste ao VRL</div>
+  </div>
+
+  <div class="box blue">
+    <h2>📌 Conta redutora</h2>
+    <p>A perda estimada para ajuste ao valor realizável líquido:</p>
+    <ul>
+      <li>Fica no ativo;</li>
+      <li>Reduz a conta Estoques;</li>
+      <li>Tem natureza credora;</li>
+      <li>Impacta negativamente o resultado.</li>
+    </ul>
+  </div>
+
+  <div class="box green">
+    <h2>🔄 Reversão da perda</h2>
+    <p>Se as circunstâncias que causaram a perda deixarem de existir, a perda pode ser revertida.</p>
+    <p>A reversão é limitada ao valor da perda anteriormente reconhecida.</p>
+  </div>
+
+  <div class="box gold">
+    <h2>🕰 Obsolescência</h2>
+    <p>Obsolescência é a perda de utilidade econômica do estoque. Produto ultrapassado, vencido, deteriorado ou sem mercado pode exigir ajuste ao VRL.</p>
+    <p><strong>Na prova:</strong> obsolescência pode indicar perda de recuperabilidade do estoque.</p>
+  </div>
+
+  <div class="footer">Curso de Contabilidade Professor Moreira</div>
+  <div class="page-number">Página 11</div>
+</section>
+
+<section class="page">
+  <div class="header">
+    <h1>📦 Venda, Baixa e CMV</h1>
+    <p>Reconhecimento no resultado</p>
+  </div>
+
+  <div class="box blue">
+    <h2>📦 Estoques vendidos</h2>
+    <p>Quando os estoques são vendidos, o custo escriturado desses itens deve ser reconhecido como despesa do período em que a respectiva receita é reconhecida.</p>
+    <div class="formula">D – Custo das Mercadorias Vendidas<br>C – Estoques</div>
+  </div>
+
+  <div class="box gold">
+    <h2>📊 CMV</h2>
+    <p>CMV significa Custo das Mercadorias Vendidas.</p>
+    <div class="formula">CMV = EI + COMPRAS LÍQUIDAS − EF</div>
+    <ul>
+      <li>EI = Estoque Inicial;</li>
+      <li>EF = Estoque Final;</li>
+      <li>Compras líquidas = compras ajustadas por devoluções, abatimentos e tributos recuperáveis.</li>
+    </ul>
+  </div>
+
+  <div class="box green">
+    <h2>📦 Estoques em trânsito</h2>
+    <p>Mercadorias em trânsito podem ser classificadas como estoque quando os riscos e benefícios já forem da empresa compradora.</p>
+    <p>A contrapartida pode ser fornecedores ou caixa e equivalentes de caixa.</p>
+  </div>
+
+  <div class="box blue">
+    <h2>💱 Variação cambial</h2>
+    <p>A variação cambial de fornecedor estrangeiro pode impactar a conta fornecedores. Entretanto, a mercadoria já registrada no estoque pode não receber atualização cambial posterior.</p>
+  </div>
+
+  <div class="footer">Curso de Contabilidade Professor Moreira</div>
+  <div class="page-number">Página 12</div>
+</section>
+
+<section class="page">
+  <div class="header">
+    <h1>🧩 Materiais, Contratos e Divulgação</h1>
+    <p>Pontos complementares importantes</p>
+  </div>
+
+  <div class="box blue">
+    <h2>🧩 Materiais para produção</h2>
+    <p>Materiais e outros bens de consumo mantidos para uso na produção de estoques ou na prestação de serviços não são reduzidos abaixo do custo se for previsível que os produtos acabados ou serviços sejam vendidos pelo custo ou acima do custo.</p>
+    <p>Porém, se a queda no preço do produto acabado indicar que o custo de elaboração excederá o VRL, os materiais podem ser ajustados.</p>
+  </div>
+
+  <div class="box red">
+    <h2>📉 Estoques danificados ou obsoletos</h2>
+    <p>Quando o estoque estiver danificado, obsoleto ou com preço de venda reduzido, deve-se avaliar se o custo ainda é recuperável. Se não for, deve-se reduzir ao VRL.</p>
+  </div>
+
+  <div class="box green">
+    <h2>📑 Divulgação</h2>
+    <p>A entidade deve divulgar informações relevantes sobre estoques, tais como:</p>
+    <ul>
+      <li>Políticas contábeis adotadas;</li>
+      <li>Critérios de valoração;</li>
+      <li>Valor contábil dos estoques;</li>
+      <li>Valor reconhecido como despesa;</li>
+      <li>Perdas por redução ao VRL;</li>
+      <li>Reversões de perdas;</li>
+      <li>Estoques dados em garantia.</li>
+    </ul>
+  </div>
+
+  <div class="footer">Curso de Contabilidade Professor Moreira</div>
+  <div class="page-number">Página 13</div>
+</section>
+
+<section class="page">
+  <div class="header">
+    <h1>🔥 Pegadinhas de Prova</h1>
+    <p>CPC 16 – Estoques</p>
+  </div>
+
+  <div class="grid">
+    <div class="item">
+      <h3>🔥 Mais cobradas</h3>
+      <ul>
+        <li>Estoque é mensurado pelo menor entre custo e VRL;</li>
+        <li>Frete sobre compras entra no estoque;</li>
+        <li>Frete sobre vendas é despesa;</li>
+        <li>ICMS recuperável não entra no estoque;</li>
+        <li>Tributo não recuperável entra no estoque;</li>
+        <li>Desconto comercial reduz estoque;</li>
+        <li>Desconto financeiro não reduz estoque.</li>
+      </ul>
+    </div>
+    <div class="item">
+      <h3>🔥 Atenção total</h3>
+      <ul>
+        <li>Juros embutidos em compra a prazo não entram no estoque;</li>
+        <li>Ociosidade vira despesa;</li>
+        <li>Desperdício anormal vira despesa;</li>
+        <li>PEPS e média ponderada são aceitos;</li>
+        <li>UEPS não é aceito;</li>
+        <li>Perda estimada para VRL é conta credora no ativo.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="box gold">
+    <h2>🧠 Resumo matador</h2>
+    <div class="formula">ESTOQUE = MENOR ENTRE CUSTO E VRL</div>
+    <p><strong>Custo inclui:</strong> aquisição, transformação e outros custos necessários.</p>
+    <p><strong>Não entram:</strong> ICMS recuperável, juros de compra a prazo, desconto financeiro, frete sobre vendas, despesas administrativas gerais, despesas comerciais, desperdício anormal e ociosidade anormal.</p>
+  </div>
+
+  <div class="box blue">
+    <h2>✅ Métodos permitidos</h2>
+    <ul>
+      <li>PEPS;</li>
+      <li>Média ponderada;</li>
+      <li>Identificação específica;</li>
+      <li>Método de varejo;</li>
+      <li>Custo-padrão, se aproximar o custo real.</li>
+    </ul>
+  </div>
+
+  <div class="footer">Curso de Contabilidade Professor Moreira</div>
+  <div class="page-number">Página 14</div>
+</section>
+
+<section class="page">
+  <div class="header">
+    <h1>🧠 Lançamentos Essenciais</h1>
+    <p>Contabilização dos principais eventos</p>
+  </div>
+
+  <table>
+    <tr>
+      <th>Evento</th>
+      <th>Lançamento</th>
+      <th>Observação</th>
+    </tr>
+    <tr>
+      <td>Compra de estoque</td>
+      <td>D – Estoques<br>C – Caixa / Fornecedores</td>
+      <td>Inclui custos necessários até o local e condição atuais.</td>
+    </tr>
+    <tr>
+      <td>Frete sobre compras</td>
+      <td>D – Estoques<br>C – Caixa / Fornecedores</td>
+      <td>Integra o custo de aquisição.</td>
+    </tr>
+    <tr>
+      <td>Tributo recuperável</td>
+      <td>D – Tributo a Recuperar<br>C – Caixa / Fornecedores</td>
+      <td>Não integra o custo do estoque.</td>
+    </tr>
+    <tr>
+      <td>Baixa na venda</td>
+      <td>D – CMV<br>C – Estoques</td>
+      <td>Reconhecimento do custo como despesa.</td>
+    </tr>
+    <tr>
+      <td>Ajuste ao VRL</td>
+      <td>D – Perda com Estoques<br>C – Perda Estimada para Ajuste ao VRL</td>
+      <td>Conta redutora do ativo.</td>
+    </tr>
+    <tr>
+      <td>Frete sobre vendas</td>
+      <td>D – Despesa com Frete<br>C – Caixa / Fornecedores</td>
+      <td>Despesa comercial.</td>
+    </tr>
+    <tr>
+      <td>Juros de compra a prazo</td>
+      <td>D – Despesa Financeira<br>C – Juros a Apropriar / Fornecedores</td>
+      <td>Não integra o estoque.</td>
+    </tr>
+  </table>
+
+  <div class="box green">
+    <h2>✅ Fechamento</h2>
+    <ul>
+      <li>Estoque é ativo;</li>
+      <li>Mensuração pelo menor entre custo e VRL;</li>
+      <li>Frete sobre compras entra;</li>
+      <li>Frete sobre vendas não entra;</li>
+      <li>Tributo recuperável não entra;</li>
+      <li>Tributo não recuperável entra;</li>
+      <li>PEPS e média são aceitos;</li>
+      <li>UEPS não é aceito;</li>
+      <li>Perdas vão ao resultado;</li>
+      <li>Reversão é permitida com limite.</li>
+    </ul>
+  </div>
+
+  <div class="footer">Curso de Contabilidade Professor Moreira</div>
+  <div class="page-number">Página 15</div>
+</section>
+
+</body>
+</html>
